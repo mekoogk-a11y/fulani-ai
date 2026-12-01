@@ -1,0 +1,417 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Health check document used by startup connection validator
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // 2. Hardened global primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'mekoogk@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidLocaleMap(m, maxLen) {
+      return m is map &&
+        m.keys().hasAll(['en', 'ar', 'fr']) &&
+        m.keys().hasOnly(['en', 'ar', 'fr']) &&
+        m.en is string && m.en.size() >= 1 && m.en.size() <= maxLen &&
+        m.ar is string && m.ar.size() >= 1 && m.ar.size() <= maxLen &&
+        m.fr is string && m.fr.size() >= 1 && m.fr.size() <= maxLen;
+    }
+
+    function isValidTagsList(listVal, maxItems) {
+      return listVal is list &&
+        listVal.size() <= maxItems &&
+        (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 40));
+    }
+
+    // 3. Entity validation blueprints
+    function isValidDictionaryEntry(data) {
+      return data.keys().hasAll([
+          'slug', 'headword', 'ipa', 'partOfSpeech', 'dialectId', 'dialectName',
+          'translations', 'definition', 'exampleFulfulde', 'exampleTranslation',
+          'status', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'headword', 'ajami', 'ipa', 'partOfSpeech', 'nounClass',
+          'dialectId', 'dialectName', 'translations', 'definition',
+          'exampleFulfulde', 'exampleTranslation', 'etymology', 'tags',
+          'status', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 80 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.headword is string && data.headword.size() >= 1 && data.headword.size() <= 120 &&
+        (!('ajami' in data) || (data.ajami is string && data.ajami.size() <= 120)) &&
+        data.ipa is string && data.ipa.size() >= 1 && data.ipa.size() <= 120 &&
+        data.partOfSpeech in ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'proverb', 'phrase'] &&
+        (!('nounClass' in data) || (data.nounClass is string && data.nounClass.size() <= 32)) &&
+        isValidId(data.dialectId) &&
+        data.dialectName is string && data.dialectName.size() >= 1 && data.dialectName.size() <= 80 &&
+        isValidLocaleMap(data.translations, 300) &&
+        isValidLocaleMap(data.definition, 800) &&
+        data.exampleFulfulde is string && data.exampleFulfulde.size() >= 1 && data.exampleFulfulde.size() <= 300 &&
+        data.exampleTranslation is string && data.exampleTranslation.size() >= 1 && data.exampleTranslation.size() <= 300 &&
+        (!('etymology' in data) || (data.etymology is string && data.etymology.size() <= 500)) &&
+        (!('tags' in data) || isValidTagsList(data.tags, 8)) &&
+        data.status in ['published', 'draft', 'archived'] &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDialect(data) {
+      return data.keys().hasAll([
+          'code', 'name', 'nativeName', 'region', 'countries',
+          'speakersEstimate', 'scriptSystems', 'phonologicalNotes',
+          'entryCount', 'status', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'name', 'nativeName', 'region', 'countries',
+          'speakersEstimate', 'scriptSystems', 'phonologicalNotes',
+          'entryCount', 'status', 'updatedAt'
+        ]) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 32 && data.code.matches('^[a-z0-9\\-]+$') &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.nativeName is string && data.nativeName.size() >= 2 && data.nativeName.size() <= 80 &&
+        data.region is string && data.region.size() >= 2 && data.region.size() <= 120 &&
+        isValidTagsList(data.countries, 12) &&
+        data.speakersEstimate is string && data.speakersEstimate.size() >= 1 && data.speakersEstimate.size() <= 60 &&
+        isValidTagsList(data.scriptSystems, 6) &&
+        data.phonologicalNotes is string && data.phonologicalNotes.size() >= 1 && data.phonologicalNotes.size() <= 800 &&
+        data.entryCount is int && data.entryCount >= 0 &&
+        data.status in ['active', 'documented', 'priority'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDataset(data) {
+      return data.keys().hasAll([
+          'title', 'slug', 'category', 'license', 'version',
+          'recordCount', 'sizeLabel', 'dialectsCovered', 'description',
+          'sampleJson', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'slug', 'category', 'license', 'version',
+          'recordCount', 'sizeLabel', 'dialectsCovered', 'description',
+          'sampleJson', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 80 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.category in ['lexicon', 'parallel_corpus', 'audio_speech', 'orthography'] &&
+        data.license is string && data.license.size() >= 2 && data.license.size() <= 64 &&
+        data.version is string && data.version.size() >= 1 && data.version.size() <= 32 &&
+        data.recordCount is int && data.recordCount >= 0 &&
+        data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 32 &&
+        isValidTagsList(data.dialectsCovered, 12) &&
+        data.description is string && data.description.size() >= 5 && data.description.size() <= 800 &&
+        data.sampleJson is string && data.sampleJson.size() >= 2 && data.sampleJson.size() <= 2000 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll([
+          'headword', 'partOfSpeech', 'dialectId', 'meaningEn',
+          'contributorName', 'contributorUid', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'headword', 'ajami', 'ipa', 'partOfSpeech', 'dialectId',
+          'meaningEn', 'meaningAr', 'meaningFr', 'exampleSentence',
+          'contributorName', 'contributorUid', 'status', 'reviewerNotes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.headword is string && data.headword.size() >= 1 && data.headword.size() <= 120 &&
+        (!('ajami' in data) || (data.ajami is string && data.ajami.size() <= 120)) &&
+        (!('ipa' in data) || (data.ipa is string && data.ipa.size() <= 120)) &&
+        data.partOfSpeech in ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'proverb', 'phrase'] &&
+        isValidId(data.dialectId) &&
+        data.meaningEn is string && data.meaningEn.size() >= 1 && data.meaningEn.size() <= 300 &&
+        (!('meaningAr' in data) || (data.meaningAr is string && data.meaningAr.size() <= 300)) &&
+        (!('meaningFr' in data) || (data.meaningFr is string && data.meaningFr.size() <= 300)) &&
+        (!('exampleSentence' in data) || (data.exampleSentence is string && data.exampleSentence.size() <= 300)) &&
+        data.contributorName is string && data.contributorName.size() >= 1 && data.contributorName.size() <= 100 &&
+        data.contributorUid is string && data.contributorUid.size() >= 1 && data.contributorUid.size() <= 128 &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        (!('reviewerNotes' in data) || (data.reviewerNotes is string && data.reviewerNotes.size() <= 400)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidResearcher(data) {
+      return data.keys().hasAll([
+          'name', 'affiliation', 'focusArea', 'dialects', 'publicationsCount', 'verified'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'affiliation', 'focusArea', 'dialects', 'publicationsCount', 'verified'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.affiliation is string && data.affiliation.size() >= 2 && data.affiliation.size() <= 160 &&
+        data.focusArea is string && data.focusArea.size() >= 2 && data.focusArea.size() <= 200 &&
+        isValidTagsList(data.dialects, 10) &&
+        data.publicationsCount is int && data.publicationsCount >= 0 &&
+        data.verified is bool;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'senderName', 'senderEmail', 'subject', 'message', 'senderUid', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'senderName', 'senderEmail', 'subject', 'message', 'senderUid', 'createdAt'
+        ]) &&
+        data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 100 &&
+        data.senderEmail is string && data.senderEmail.size() >= 3 && data.senderEmail.size() <= 160 &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160 &&
+        data.message is string && data.message.size() >= 5 && data.message.size() <= 1500 &&
+        data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'role', 'preferredLocale',
+          'contributionsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'role', 'preferredLocale',
+          'contributionsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role in ['contributor', 'reviewer', 'admin'] &&
+        data.preferredLocale in ['en', 'ar', 'fr', 'ff'] &&
+        data.contributionsCount is int && data.contributionsCount >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPlatformSupportSettings(data) {
+      return data.keys().hasAll(['bankName', 'accountNumber', 'whatsappNumber', 'updatedAt']) &&
+        data.keys().hasOnly(['bankName', 'accountNumber', 'whatsappNumber', 'updatedAt']) &&
+        data.bankName is string && data.bankName.size() >= 2 && data.bankName.size() <= 120 &&
+        data.accountNumber is string && data.accountNumber.size() >= 2 && data.accountNumber.size() <= 64 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 5 && data.whatsappNumber.size() <= 32 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTransparencySummary(data) {
+      return data.keys().hasAll(['hasPublishedTotal', 'totalAmount', 'currency', 'updatedAt']) &&
+        data.keys().hasOnly(['hasPublishedTotal', 'totalAmount', 'currency', 'notes', 'updatedAt']) &&
+        data.hasPublishedTotal is bool &&
+        (data.totalAmount is int || data.totalAmount is float) && data.totalAmount >= 0 &&
+        data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 24 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 400)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTransparencyRecord(data) {
+      return data.keys().hasAll([
+          'recordType', 'title', 'categoryOrPhase', 'statusLabel',
+          'summary', 'published', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'recordType', 'title', 'categoryOrPhase', 'amountLabel',
+          'statusLabel', 'summary', 'published', 'createdAt', 'updatedAt'
+        ]) &&
+        data.recordType in ['allocation', 'milestone', 'report'] &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        data.categoryOrPhase is string && data.categoryOrPhase.size() >= 1 && data.categoryOrPhase.size() <= 80 &&
+        (!('amountLabel' in data) || (data.amountLabel is string && data.amountLabel.size() <= 64)) &&
+        data.statusLabel is string && data.statusLabel.size() >= 1 && data.statusLabel.size() <= 40 &&
+        data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 800 &&
+        data.published is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Collection rules
+    match /dictionary_entries/{entryId} {
+      allow get: if isValidId(entryId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(entryId) &&
+        isValidDictionaryEntry(incoming()) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(entryId) &&
+        isValidDictionaryEntry(incoming()) &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    match /dialects/{dialectId} {
+      allow get: if isValidId(dialectId) && (existing().status in ['active', 'documented', 'priority'] || isAdmin());
+      allow list: if existing().status in ['active', 'documented', 'priority'] || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(dialectId) &&
+        isValidDialect(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(dialectId) &&
+        isValidDialect(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(dialectId);
+    }
+
+    match /datasets/{datasetId} {
+      allow get: if isValidId(datasetId) && (existing().recordCount >= 0 || isAdmin());
+      allow list: if existing().recordCount >= 0 || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(datasetId) &&
+        isValidDataset(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(datasetId) &&
+        isValidDataset(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(datasetId);
+    }
+
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isSignedIn() && (existing().contributorUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().contributorUid == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(submissionId) &&
+        isValidSubmission(incoming()) &&
+        incoming().contributorUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        !('reviewerNotes' in incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(submissionId) &&
+        isValidSubmission(incoming()) &&
+        incoming().contributorUid == existing().contributorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewerNotes', 'updatedAt'])) ||
+          (
+            existing().contributorUid == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'pending' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['headword', 'ajami', 'ipa', 'meaningEn', 'meaningAr', 'meaningFr', 'exampleSentence', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(submissionId);
+    }
+
+    match /researchers/{researcherId} {
+      allow get: if isValidId(researcherId) && (existing().verified == true || isAdmin());
+      allow list: if existing().verified == true || isAdmin();
+      allow create, update: if isAdmin() && isValidId(researcherId) && isValidResearcher(incoming());
+      allow delete: if isAdmin() && isValidId(researcherId);
+    }
+
+    match /contact_messages/{messageId} {
+      allow get, list: if isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(messageId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if isAdmin() && isValidId(messageId);
+    }
+
+    match /users/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (uid == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(uid) &&
+        uid == request.auth.uid &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().role == 'contributor' &&
+        incoming().contributionsCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(uid) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'contributionsCount', 'displayName', 'preferredLocale', 'updatedAt'])) ||
+          (
+            uid == request.auth.uid &&
+            incoming().role == existing().role &&
+            incoming().contributionsCount == existing().contributionsCount &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLocale', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    match /platform_settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'support' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() &&
+        isValidId(settingId) &&
+        isValidPlatformSupportSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    match /transparency_summary/{summaryId} {
+      allow get: if isValidId(summaryId) && (summaryId == 'main' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() &&
+        isValidId(summaryId) &&
+        isValidTransparencySummary(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(summaryId);
+    }
+
+    match /transparency_records/{recordId} {
+      allow get: if isValidId(recordId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(recordId) &&
+        isValidTransparencyRecord(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(recordId) &&
+        isValidTransparencyRecord(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(recordId);
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (uid == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(uid);
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "brand": "FULANI AI",
+  "nav": {
+    "dictionary": "Dictionary",
+    "dialects": "Dialects",
+    "datasets": "Datasets",
+    "contribute": "Contribute",
+    "dashboard": "Dashboard",
+    "researchers": "Researchers",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "adminBadge": "Editorial Admin"
+  },
+  "hero": {
+    "kicker": "FULANI AI · Pulaar, Pular & Fulfulde Digital Heritage",
+    "arabicName": "Fulani for Artificial Intelligence",
+    "title": "Together we preserve our language, build its future, and claim its place in the digital world.",
+    "subtitle": "A global technical and knowledge initiative serving the Fulfulde language with artificial intelligence—documenting its vocabulary, grammar, and regional dialects into an open digital archive for generations to come.",
+    "primaryCta": "Explore Dictionary",
+    "secondaryCta": "Support the Initiative",
+    "tertiaryCta": "Contribute an Entry"
+  },
+  "metrics": {
+    "entriesLabel": "Verified Lexemes",
+    "dialectsLabel": "Documented Dialects",
+    "datasetsLabel": "Open Corpora",
+    "scriptsLabel": "Script Systems"
+  },
+  "landing": {
+    "about": {
+      "index": "01 · Who We Are",
+      "title": "About FULANI AI",
+      "body": "FULANI AI is a global technical and knowledge project dedicated to serving the Fulfulde language using artificial intelligence—documenting and preserving its lexicon, grammar, and dialects while building a digital linguistic database that carries this civilizational heritage to future generations.",
+      "pillar1Title": "Linguistic Preservation",
+      "pillar1Body": "Documenting vocabulary across Latin orthography, Ajami Arabic script, and IPA phonetics.",
+      "pillar2Title": "Open Digital Corpus",
+      "pillar2Body": "Structuring machine-readable lexical datasets and parallel translations across regions.",
+      "pillar3Title": "Global Accessibility",
+      "pillar3Body": "Connecting speakers, linguists, and educators from Senegal and Guinea to Nigeria and Sudan."
+    },
+    "vision": {
+      "index": "02 · Direction",
+      "title": "Our Vision & Mission",
+      "visionTitle": "Our Vision",
+      "visionBody": "A living, globally recognized digital presence for Fulfulde in modern artificial intelligence, education, and open scientific research.",
+      "missionTitle": "Our Mission",
+      "missionBody": "Uniting community speakers, field linguists, and engineers to build reliable dictionaries, dialect atlases, translation models, and open datasets with full editorial integrity."
+    },
+    "objectives": {
+      "index": "03 · Strategic Pillars",
+      "title": "Project Objectives",
+      "subtitle": "Eight foundational goals guiding the engineering, research, and preservation roadmap.",
+      "items": [
+        "Build a smart, comprehensive Fulfulde dictionary.",
+        "Establish a specialized Fulfulde linguistic database.",
+        "Develop 4-way translation across Fulfulde, Arabic, English, and French.",
+        "Create accessible tools for teaching and learning Fulfulde.",
+        "Provide a dedicated portal for linguists and researchers.",
+        "Document Fulfulde dialects, vocabulary, and idiomatic expressions.",
+        "Develop a specialized AI assistant fluent in Fulfulde.",
+        "Make Fulfulde knowledge openly accessible to the world."
+      ]
+    },
+    "services": {
+      "index": "04 · Interactive Platform",
+      "title": "Products & Services",
+      "subtitle": "Explore the live modules already operating inside the FULANI AI workspace.",
+      "openModule": "Open module",
+      "viewAllEntries": "Browse full lexicon",
+      "openMonograph": "Open monograph",
+      "cards": {
+        "dictionaryTitle": "Smart Multilingual Dictionary",
+        "dictionaryBody": "Search verified headwords across Latin, Ajami, IPA, Arabic, English, and French.",
+        "dialectsTitle": "Regional Dialect Continuum",
+        "dialectsBody": "Compare Pulaar, Pular, Maasina, Adamawa, and Sudanese Fulfulde phonology and noun classes.",
+        "datasetsTitle": "Open Research Corpora",
+        "datasetsBody": "Download structured JSON and CSV releases for speech, translation, and morphology research.",
+        "researchersTitle": "Researchers & Linguists Portal",
+        "researchersBody": "Directory of verified linguists, publications, and academic dialect documentation.",
+        "contributeTitle": "Community Contribution Queue",
+        "contributeBody": "Submit new lexical entries and dialect examples directly to editorial review."
+      }
+    },
+    "appeal": {
+      "index": "05 · Community Call",
+      "title": "Why We Need Your Support",
+      "headline": "A call to all Fulani communities inside Sudan and across the world.",
+      "p1": "The Fulfulde language represents a deep-rooted cultural and civilizational heritage, and preserving and documenting it is a shared responsibility.",
+      "p2": "We call upon all members of the Fulani community in Sudan, across Africa, the Gulf, Europe, Asia, and worldwide to stand with FULANI AI and support it financially and morally.",
+      "p3": "Your contribution today is an investment in the future of our language and identity, and a direct partnership in building a scientific and technical project that serves coming generations."
+    },
+    "useOfFunds": {
+      "index": "06 · Resource Allocation",
+      "title": "How Contributions Are Used",
+      "subtitle": "Every contribution is directed toward core technical, linguistic, and research pillars.",
+      "items": [
+        "Developing the technical infrastructure of the platform.",
+        "Building and expanding the Fulfulde linguistic database.",
+        "Linguistic field research and dialect documentation.",
+        "Developing specialized Fulfulde AI and translation systems.",
+        "Web hosting, storage, and technical service operations.",
+        "Supporting field researchers and community contributors."
+      ]
+    },
+    "support": {
+      "index": "07 · Direct Contribution",
+      "title": "Bank Account & Direct Contact",
+      "subtitle": "Contribute directly via bank transfer or reach the coordination team on WhatsApp for inquiries and verification.",
+      "bankLabel": "Bank Name",
+      "accountLabel": "Account Number",
+      "copyButton": "Copy Account Number",
+      "copiedButton": "Account Number Copied",
+      "whatsappLabel": "WhatsApp Coordination & Inquiries",
+      "whatsappCta": "Message on WhatsApp"
+    },
+    "transparency": {
+      "index": "08 · Financial Transparency",
+      "title": "Transparency & Official Reports",
+      "subtitle": "We publish only verified figures and records updated directly by platform administration. No placeholder or estimated numbers are displayed.",
+      "totalLabel": "Total Verified Contributions",
+      "unpublishedBadge": "Not yet published",
+      "unpublishedBody": "No verified contribution totals have been published yet. Official figures appear here immediately once recorded in the administration dashboard.",
+      "allocationsTitle": "Disbursements & Use of Funds",
+      "allocationsEmpty": "No disbursement records have been published yet. Verified expense reports will appear here upon official release.",
+      "milestonesTitle": "Execution Phases & Milestones",
+      "milestonesEmpty": "Execution phases are being logged by the project team and will appear here as verified milestones are published.",
+      "reportsTitle": "Periodic Achievement Reports",
+      "reportsEmpty": "Periodic reports are published directly from the administration workspace once finalized.",
+      "manageInDashboard": "Manage transparency in Dashboard"
+    },
+    "contactClosing": {
+      "index": "09 · Connect & Stand With Us",
+      "title": "Contact the Team",
+      "subtitle": "Researchers, institutions, and community members can reach us directly via the verified contact portal or WhatsApp.",
+      "contactCta": "Open Contact Form",
+      "contributeCta": "Contribute Lexical Data",
+      "manifesto": "FULANI AI — Our language is our identity, preserving it is our responsibility, and together we build its future... Together for a living Fulfulde language in the age of artificial intelligence."
+    }
+  },
+  "dictionary": {
+    "title": "Multilingual Lexicon",
+    "subtitle": "Search headwords in Latin orthography, Ajami Arabic script, IPA phonology, or English, Arabic, and French glosses.",
+    "searchPlaceholder": "Search word, Ajami, IPA, or meaning...",
+    "allDialects": "All dialects",
+    "allPos": "All parts of speech",
+    "resultsCount": "entries shown",
+    "emptyTitle": "No matching entries found",
+    "emptyBody": "Try clearing a dialect filter or searching a broader root.",
+    "resetFilters": "Reset filters",
+    "listenPronunciation": "Pronounce",
+    "nounClass": "Noun class",
+    "ajamiScript": "Ajami script",
+    "etymology": "Etymology & Morphology",
+    "usageExample": "Contextual Usage",
+    "backToLexicon": "Back to Dictionary"
+  },
+  "dialects": {
+    "title": "Regional Dialect Continuum",
+    "subtitle": "Comparative phonology, noun-class alignment, and geographic distribution across West, Central, and East Africa.",
+    "speakers": "Speakers",
+    "scripts": "Scripts",
+    "entries": "Lexical entries"
+  },
+  "datasets": {
+    "title": "Open Linguistic Datasets",
+    "subtitle": "Versioned JSON and CSV releases structured for speech recognition, machine translation, and morphological analysis.",
+    "downloadJson": "Download JSON",
+    "downloadCsv": "Download CSV",
+    "previewSample": "Schema Sample"
+  },
+  "contribute": {
+    "title": "Submit a Lexical Entry",
+    "subtitle": "Every community submission enters editorial review with dialect attribution before joining the open lexicon.",
+    "signInPrompt": "Sign in with Google to submit persistent lexical entries to the editorial review queue.",
+    "submitButton": "Submit for Review",
+    "submitting": "Submitting...",
+    "successMessage": "Submission recorded and queued for editorial review."
+  },
+  "dashboard": {
+    "title": "Editorial Workspace",
+    "overview": "Overview",
+    "entries": "Entries",
+    "submissions": "Submissions",
+    "contributors": "Contributors",
+    "datasets": "Datasets",
+    "dialects": "Dialects",
+    "transparency": "Transparency & Support",
+    "settings": "Settings"
+  },
+  "footer": {
+    "tagline": "Open multilingual linguistic infrastructure for Fulfulde, Pulaar, and Pular.",
+    "docs": "Documentation",
+    "policy": "Data Policy"
+  }
+}

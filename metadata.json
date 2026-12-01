@@ -1,0 +1,8 @@
+{
+  "name": "Fulani AI Platform",
+  "description": "Multilingual Fulfulde, Pulaar, and Pular linguistic archive, lexical dictionary, dialect explorer, open datasets, and editorial curation platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

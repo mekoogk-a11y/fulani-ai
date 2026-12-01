@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "DictionaryEntry": {
+      "title": "DictionaryEntry",
+      "description": "A lexical entry in the Fulfulde / Pulaar / Pular multilingual archive.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "headword": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ajami": { "type": "string", "maxLength": 120 },
+        "ipa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "partOfSpeech": { "type": "string", "enum": ["noun", "verb", "adjective", "adverb", "pronoun", "proverb", "phrase"] },
+        "nounClass": { "type": "string", "maxLength": 32 },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dialectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "translations": { "type": "object" },
+        "definition": { "type": "object" },
+        "exampleFulfulde": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "exampleTranslation": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "etymology": { "type": "string", "maxLength": 500 },
+        "tags": { "type": "array" },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "headword", "ipa", "partOfSpeech", "dialectId", "dialectName", "translations", "definition", "exampleFulfulde", "exampleTranslation", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Dialect": {
+      "title": "Dialect",
+      "description": "Regional Fulfulde / Pulaar dialect metadata and phonological summary.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nativeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "countries": { "type": "array" },
+        "speakersEstimate": { "type": "string", "maxLength": 60 },
+        "scriptSystems": { "type": "array" },
+        "phonologicalNotes": { "type": "string", "maxLength": 800 },
+        "entryCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "documented", "priority"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "nativeName", "region", "countries", "speakersEstimate", "scriptSystems", "phonologicalNotes", "entryCount", "status", "updatedAt"]
+    },
+    "Dataset": {
+      "title": "Dataset",
+      "description": "Open linguistic corpus or speech dataset release.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "enum": ["lexicon", "parallel_corpus", "audio_speech", "orthography"] },
+        "license": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "recordCount": { "type": "number" },
+        "sizeLabel": { "type": "string", "maxLength": 32 },
+        "dialectsCovered": { "type": "array" },
+        "description": { "type": "string", "maxLength": 800 },
+        "sampleJson": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "category", "license", "version", "recordCount", "sizeLabel", "dialectsCovered", "description", "sampleJson", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Community-contributed lexical entry awaiting editorial review.",
+      "type": "object",
+      "properties": {
+        "headword": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ajami": { "type": "string", "maxLength": 120 },
+        "ipa": { "type": "string", "maxLength": 120 },
+        "partOfSpeech": { "type": "string", "enum": ["noun", "verb", "adjective", "adverb", "pronoun", "proverb", "phrase"] },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "meaningEn": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "meaningAr": { "type": "string", "maxLength": 300 },
+        "meaningFr": { "type": "string", "maxLength": 300 },
+        "exampleSentence": { "type": "string", "maxLength": 300 },
+        "contributorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "contributorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewerNotes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["headword", "partOfSpeech", "dialectId", "meaningEn", "contributorName", "contributorUid", "status", "createdAt", "updatedAt"]
+    },
+    "Researcher": {
+      "title": "Researcher",
+      "description": "Verified linguistic researcher and contributor directory entry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "affiliation": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "focusArea": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "dialects": { "type": "array" },
+        "publicationsCount": { "type": "number" },
+        "verified": { "type": "boolean" }
+      },
+      "required": ["name", "affiliation", "focusArea", "dialects", "publicationsCount", "verified"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inquiry submitted via the platform contact form.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderEmail", "subject", "message", "senderUid", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and role record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["contributor", "reviewer", "admin"] },
+        "preferredLocale": { "type": "string", "enum": ["en", "ar", "fr", "ff"] },
+        "contributionsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "preferredLocale", "contributionsCount", "createdAt", "updatedAt"]
+    },
+    "PlatformSupportSettings": {
+      "title": "PlatformSupportSettings",
+      "description": "Admin-editable bank account and WhatsApp contact settings.",
+      "type": "object",
+      "properties": {
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "accountNumber": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "whatsappNumber": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bankName", "accountNumber", "whatsappNumber", "updatedAt"]
+    },
+    "TransparencySummary": {
+      "title": "TransparencySummary",
+      "description": "Admin-published financial total summary without fabricated defaults.",
+      "type": "object",
+      "properties": {
+        "hasPublishedTotal": { "type": "boolean" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 24 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hasPublishedTotal", "totalAmount", "currency", "updatedAt"]
+    },
+    "TransparencyRecord": {
+      "title": "TransparencyRecord",
+      "description": "Disbursement, execution milestone, or periodic achievement report published by admin.",
+      "type": "object",
+      "properties": {
+        "recordType": { "type": "string", "enum": ["allocation", "milestone", "report"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "categoryOrPhase": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amountLabel": { "type": "string", "maxLength": 64 },
+        "statusLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordType", "title", "categoryOrPhase", "statusLabel", "summary", "published", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/dictionary_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/DictionaryEntry" },
+      "description": "Published and draft Fulfulde lexical entries."
+    },
+    "/dialects/{dialectId}": {
+      "schema": { "$ref": "#/entities/Dialect" },
+      "description": "Regional Fulfulde dialect catalog."
+    },
+    "/datasets/{datasetId}": {
+      "schema": { "$ref": "#/entities/Dataset" },
+      "description": "Open linguistic corpora and datasets."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Community lexical submissions pending editorial review."
+    },
+    "/researchers/{researcherId}": {
+      "schema": { "$ref": "#/entities/Researcher" },
+      "description": "Verified Fulfulde linguistics researchers directory."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact inquiries restricted to admins."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile with PII isolated to owner and admin."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSupportSettings" },
+      "description": "Public bank and WhatsApp support settings editable by admin."
+    },
+    "/transparency_summary/{summaryId}": {
+      "schema": { "$ref": "#/entities/TransparencySummary" },
+      "description": "Published financial summary totals managed by admin."
+    },
+    "/transparency_records/{recordId}": {
+      "schema": { "$ref": "#/entities/TransparencyRecord" },
+      "description": "Verified fund allocations, execution milestones, and periodic reports."
+    }
+  }
+}

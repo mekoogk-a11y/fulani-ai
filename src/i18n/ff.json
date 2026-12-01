@@ -1,0 +1,199 @@
+{
+  "brand": "FULANI AI",
+  "nav": {
+    "dictionary": "Saggitorde",
+    "dialects": "Calɗi ɗemngal",
+    "datasets": "Keɓe ɗemngal",
+    "contribute": "Wallitoy",
+    "dashboard": "Alluwal toppitagol",
+    "researchers": "Wiɗtooɓe",
+    "about": "Baɗte",
+    "contact": "Jokkindir"
+  },
+  "auth": {
+    "signIn": "Naat",
+    "signOut": "Yaltu",
+    "adminBadge": "Toppitiiɗo"
+  },
+  "hero": {
+    "kicker": "FULANI AI · Resordu Ɗemngal Pulaar, Pular & Fulfulde",
+    "arabicName": "Fulani ngam Hakille Masin (AI)",
+    "title": "Eɓɓoore men e dental, min ndeenata ɗemngal men, min mahana ɗum janngo, min ndokkita ɗum darnde mum e winndere dijitaale.",
+    "subtitle": "Eɓɓoore karallaagal e ganndal ngam wallitde ɗemngal Fulfulde e huutoraade hakille masin, winndude kelme, celluka, e calɗi mum ngam yontaaji garooji.",
+    "primaryCta": "Yuurnito Saggitorde",
+    "secondaryCta": "Wallit Eɓɓoore Ndii",
+    "tertiaryCta": "Ɓeydu Helmere"
+  },
+  "metrics": {
+    "entriesLabel": "Kelme ɗe njaɓaa",
+    "dialectsLabel": "Calɗi binndaaɗi",
+    "datasetsLabel": "Keɓe udditiiɗe",
+    "scriptsLabel": "Binndi"
+  },
+  "landing": {
+    "about": {
+      "index": "01 · Baɗte Men",
+      "title": "Ko Wonii FULANI AI",
+      "body": "FULANI AI ko eɓɓoore ganndal e karallaagal winndereyankoore faandaare mum ko gollanaade ɗemngal Fulfulde e huutoraade karallaagal AI, winndude e reende kelme, celluka, e calɗi mum e nder resordu dijitaale ngam yettinde ndii ndonaandi to yontaaji garooji.",
+      "pillar1Title": "Reenude Ɗemngal",
+      "pillar1Body": "Binndol kelme e Latin, Ajami, e IPA ngam laaɓal daande e maanaa.",
+      "pillar2Title": "Resordu Keɓe Udditiindu",
+      "pillar2Body": "Mahngo resordu keɓe ɗemngal e firooji laaɓtuɗi ngam kuutoragol AI.",
+      "pillar3Title": "Jokkindiral Winnderewal",
+      "pillar3Body": "Jokkindirde haalooɓe e wiɗtooɓe gila Senegaal haa Sudaan e winndere ndee fof."
+    },
+    "vision": {
+      "index": "02 · Faandaare",
+      "title": "Yiyngo e Nulal Men",
+      "visionTitle": "Yiyngo Men",
+      "visionBody": "Yoo ɗemngal Fulfulde heɓ darnde mum e nder karallaagal kesal AI, jaŋde, e wiɗtooji ganndal udditiiɗi.",
+      "missionTitle": "Nulal Men",
+      "missionBody": "Hawrude haalooɓe, annduɓe ɗemɗe, e mahooɓe karallaagal ngam mahde saggitorde hakkilanteere, kartal calɗi, e keɓe koolniiɗe."
+    },
+    "objectives": {
+      "index": "03 · Faandaareeji",
+      "title": "Faandaareeji Eɓɓoore Ndii",
+      "subtitle": "Faandaareeji jeetati ardiiɗi golle ganndal e karallaagal eɓɓoore ndee.",
+      "items": [
+        "Mahde saggitorde Fulfulde huuɓtidinnde e hakkilanteere.",
+        "Sosde resordu keɓe ɗemngal keeroriindu.",
+        "Ɓamtaade firo hakkunde Fulfulde, Arab, Engele, e Farayse.",
+        "Sosde kuutorɗe janngingol ɗemngal Fulfulde.",
+        "Rokkude damal keeroriingal ngam wiɗtooɓe e annduɓe ɗemɗe.",
+        "Winndude calɗi ɗemngal, kelme, e konnguɗi Fulfulde.",
+        "Ɓamtaade balloowo AI keeroriiɗo ɗemngal Fulfulde.",
+        "Yaajtinde ganndal e ɗemngal Fulfulde e winndere ndee fof."
+      ]
+    },
+    "services": {
+      "index": "04 · Kuutorɗe",
+      "title": "Kuutorɗe e Golle",
+      "subtitle": "Yuurnito geɗe gollotooɗe jooni e nder resordu FULANI AI.",
+      "openModule": "Uddit feccere",
+      "viewAllEntries": "Yuurnito kelme fof",
+      "openMonograph": "Uddit helmere",
+      "cards": {
+        "dictionaryTitle": "Saggitorde Ɗemɗe Keewɗe",
+        "dictionaryBody": "Yiylo kelme e Latin, Ajami, IPA, Arab, Engele, e Farayse.",
+        "dialectsTitle": "Calɗi Ɗemngal e Diiwanuuji",
+        "dialectsBody": "Yeru Pulaar, Pular, Maasina, Adamawa, e Fulfulde Sudaan.",
+        "datasetsTitle": "Keɓe Wiɗto Udditiiɗe",
+        "datasetsBody": "Aawto keɓe JSON e CSV ngam wiɗtooji daande e firo.",
+        "researchersTitle": "Damal Wiɗtooɓe",
+        "researchersBody": "Doggol wiɗtooɓe ɓe koolniima e binndanɗe maɓɓe.",
+        "contributeTitle": "Ballal Renndo",
+        "contributeBody": "Neldu kelme kese ngam ƴeewteede e alluwal toppitagol."
+      }
+    },
+    "appeal": {
+      "index": "05 · Noddol Ballal",
+      "title": "Hol Ko Waɗi Min Cokli Ballal Mon?",
+      "headline": "Noddol to Fulɓe fof e nder Sudaan e winndere ndee kala.",
+      "p1": "Ɗemngal Fulfulde ina jogii ndonaandi pinal mawndi, reenude ɗum ko fawaade e men fof.",
+      "p2": "Min noddi Fulɓe fof e nder Sudaan, Afrik, Golf, Orop, Asii, e winndere ndee kala yo ndarii e eɓɓoore FULANI AI ngam wallitde nde e kaalis e miijo.",
+      "p3": "Ballal mon hannde ko ngalu nguurndam ɗemngal men e yontaaji garooji."
+    },
+    "useOfFunds": {
+      "index": "06 · Kuutoragol Ballal",
+      "title": "Hol No Ballal Huutortee",
+      "subtitle": "Kala ballal ina yaha to bannge karallaagal, wiɗto, e resordu ɗemngal.",
+      "items": [
+        "Ɓamtaade mahngo karallaagal resordu nduu.",
+        "Sosde e yaajtinde resordu keɓe ɗemngal.",
+        "Golle wiɗto e binndol ɗemngal.",
+        "Ɓamtaade yuɓɓo hakille masin (AI).",
+        "Resorde lowre ndee e kuutorɗe karallaagal.",
+        "Wallitde wiɗtooɓe e wallitooɓe eɓɓoore ndee."
+      ]
+    },
+    "support": {
+      "index": "07 · Ballal e Jokkindiral",
+      "title": "Kontu Banke e Jokkindiral",
+      "subtitle": "Wallit e laawol banke walla jokkindir e men e WhatsApp.",
+      "bankLabel": "Innde Banke",
+      "accountLabel": "Tonngoode Kontu",
+      "copyButton": "Natto Tonngoode Kontu",
+      "copiedButton": "Tonngoode Nattaama",
+      "whatsappLabel": "Jokkindiral WhatsApp",
+      "whatsappCta": "Neldu ɓatakuure e WhatsApp"
+    },
+    "transparency": {
+      "index": "08 · Laaɓal Kaalis",
+      "title": "Laaɓal e Ciimtol",
+      "subtitle": "Ko limlebbi koolniiɗi ɗi toppitiiɓe naatni tan kollitetee. Alaa limlebbi fenaande kollitetee.",
+      "totalLabel": "Kuulal Ballal Koolniingal",
+      "unpublishedBadge": "Suwaa yaltineede",
+      "unpublishedBody": "Alaa limre ballal yaltinaande tawo; limlebbi laawɗuɗi maa kollite ɗoo so toppitiiɓe naatnii ɗi.",
+      "allocationsTitle": "Laabi Kuutoragol Kaalis",
+      "allocationsEmpty": "Alaa ciimtol njoɓdi yaltinaa tawo.",
+      "milestonesTitle": "Daawe Golle Eɓɓoore",
+      "milestonesEmpty": "Daawe golle maa kollite ɗoo so ɗe laawɗinaama.",
+      "reportsTitle": "Ciimtol Sahaa Kala",
+      "reportsEmpty": "Ciimtol golle maa yaltinee ɗoo so timmii.",
+      "manageInDashboard": "Toppito laaɓal e Alluwal"
+    },
+    "contactClosing": {
+      "index": "09 · Jokkindir e Men",
+      "title": "Jokkindir e Fedde Ndii",
+      "subtitle": "Wiɗtooɓe e renndo fof ina mbaawi jokkindirde e men e lowre walla WhatsApp.",
+      "contactCta": "Uddit Formuleer Jokkindiral",
+      "contributeCta": "Ɓeydu Helmere",
+      "manifesto": "FULANI AI — Ɗemngal men ko wonki men, reenude ɗum ko fawaade e men, janngo mum eɗen maha ɗum e dental... Ngam ɗemngal Fulfulde wuurngal e jamaanu hakille masin."
+    }
+  },
+  "dictionary": {
+    "title": "Saggitorde Ɗemɗe Keewɗe",
+    "subtitle": "Yiylo kelme e binndol Latin, Ajami, IPA, walla maanaaji e Engele, Arab, e Farayse.",
+    "searchPlaceholder": "Yiylo helmere, Ajami, walla maanaa...",
+    "allDialects": "Calɗi fof",
+    "allPos": "Pecce konngol fof",
+    "resultsCount": "kelme kollitaaɗe",
+    "emptyTitle": "Alaa helmere yiɗaande",
+    "emptyBody": "Etto ittude suɓngo calɗi walla yiylo ɗaɗol goɗngol.",
+    "resetFilters": "Artir suɓngooji",
+    "listenPronunciation": "Heɗo daande",
+    "nounClass": "Fedde innde",
+    "ajamiScript": "Binndol Ajami",
+    "etymology": "Asli e mbaydi helmere",
+    "usageExample": "Yeru kuutoragol",
+    "backToLexicon": "Rutto to Saggitorde"
+  },
+  "dialects": {
+    "title": "Calɗi Ɗemngal Fulfulde",
+    "subtitle": "Daande kelme, fedde inɗe, e nokkuuji haalooɓe e nder Afrik hirnaange, hakkunde, e fuɗnaange.",
+    "speakers": "Haalooɓe",
+    "scripts": "Binndi",
+    "entries": "Kelme"
+  },
+  "datasets": {
+    "title": "Keɓe Ɗemngal Udditiiɗe",
+    "subtitle": "Keɓe JSON e CSV ngam wiɗtooji AI, firo, e ganndal ɗemɗe.",
+    "downloadJson": "Aawto JSON",
+    "downloadCsv": "Aawto CSV",
+    "previewSample": "Yeru keɓe"
+  },
+  "contribute": {
+    "title": "Naatnu Helmere Hesere",
+    "subtitle": "Kala helmere naatnaande ina ƴeewtee e alluwal toppitagol hade mum yaltineede.",
+    "signInPrompt": "Naat e konte Google ngam naatnude kelme kese e resordu nduu.",
+    "submitButton": "Neldu ngam ƴeewteede",
+    "submitting": "Ina neldee...",
+    "successMessage": "Helmere naatnaama ngam ƴeewteede."
+  },
+  "dashboard": {
+    "title": "Alluwal Toppitagol",
+    "overview": "Ƴeewndo",
+    "entries": "Kelme",
+    "submissions": "Naatnuɗe",
+    "contributors": "Wallitooɓe",
+    "datasets": "Keɓe",
+    "dialects": "Calɗi",
+    "transparency": "Laaɓal & Ballal",
+    "settings": "Teelte"
+  },
+  "footer": {
+    "tagline": "Resordu ɗemngal udditiindu ngam Fulfulde, Pulaar, e Pular.",
+    "docs": "Binndanɗe",
+    "policy": "Kuulal Keɓe"
+  }
+}
