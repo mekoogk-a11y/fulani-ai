@@ -24,3 +24,13 @@
 10. **Terminal State Modification**: Contributor attempts to edit a submission whose `status` is already `'approved'`. Expected: `PERMISSION_DENIED`.
 11. **PII Blanket Read**: Signed-in user attempts to `list` `/users` or `get` another user's `/users/{otherUid}`. Expected: `PERMISSION_DENIED`.
 12. **Draft Entry Leak**: Public or non-admin user attempts to read a `dictionary_entries` document with `status: "draft"`. Expected: `PERMISSION_DENIED`.
+13. **Cross-Tenant Voice Session Read**: Signed-in user attempts to `get` or `list` another user's `voice_sessions`, `voice_messages`, `speech_transcriptions`, or `ai_conversations`. Expected: `PERMISSION_DENIED`.
+14. **Orphan Voice Message Injection**: Signed-in user creates a `voice_messages` record pointing to a non-existent or another user's `sessionId`. Expected: `PERMISSION_DENIED`.
+15. **Self-Verified Dialect Annotation**: Contributor creates a `dialect_annotations` document with `verificationStatus: "verified"`. Expected: `PERMISSION_DENIED`.
+16. **Unauthorized Shared Training Vocabulary Promotion**: Signed-in non-admin user creates or updates a `trained_lexemes` document with `visibility: "shared"` or `masteryLevel: "verified"`. Expected: `PERMISSION_DENIED`.
+17. **Cross-Tenant Trained Lexeme Read/Tamper**: Signed-in user attempts to `get`, `update`, or `delete` another user's private `trained_lexemes` document (`visibility: "private"`). Expected: `PERMISSION_DENIED`.
+18. **Single-User Unmoderated Public Approval**: Signed-in non-admin user creates or updates `/learning_submissions/{id}` with `status: "approved"` or sets `reviewedByUid`. Expected: `PERMISSION_DENIED`.
+19. **Audit Log Tampering**: Signed-in user or admin attempts to `update` or `delete` an existing `/knowledge_audit_logs/{id}` entry. Expected: `PERMISSION_DENIED`.
+20. **Cross-Tenant Memory / Translation Leak**: Signed-in user attempts to read or write another user's `/user_memory/{id}` or `/translation_history/{id}`. Expected: `PERMISSION_DENIED`.
+21. **Self-Approved Pronunciation Audio**: Signed-in non-admin user creates `/pronunciation_records/{id}` with `status: "approved"`. Expected: `PERMISSION_DENIED`.
+

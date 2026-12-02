@@ -13,6 +13,7 @@ import { ResearchersView } from './components/researchers/ResearchersView';
 import { ContributeView } from './components/forms/ContributeView';
 import { AboutView } from './components/forms/AboutView';
 import { ContactView } from './components/forms/ContactView';
+import { AssistantView } from './components/assistant/AssistantView';
 import { DashboardView } from './components/dashboard/DashboardView';
 import { getTranslations, isRtlLocale, isValidLocale } from './i18n';
 import { DictionaryEntry, Locale, SubmissionRecord } from './types/dictionary';
@@ -52,6 +53,8 @@ function parseLocation(pathname: string): { locale: Locale; route: AppRoute } {
       'overview',
       'entries',
       'submissions',
+      'governance',
+      'sources',
       'contributors',
       'datasets',
       'dialects',
@@ -83,6 +86,7 @@ function parseLocation(pathname: string): { locale: Locale; route: AppRoute } {
   if (rest[0] === 'dialects') return { locale, route: { page: 'dialects' } };
   if (rest[0] === 'datasets') return { locale, route: { page: 'datasets' } };
   if (rest[0] === 'researchers') return { locale, route: { page: 'researchers' } };
+  if (rest[0] === 'assistant') return { locale, route: { page: 'assistant' } };
   if (rest[0] === 'contribute') return { locale, route: { page: 'contribute' } };
   if (rest[0] === 'about') return { locale, route: { page: 'about' } };
   if (rest[0] === 'contact') return { locale, route: { page: 'contact' } };
@@ -258,6 +262,15 @@ function PlatformShell() {
         return <DatasetsView t={t} datasets={datasets} entries={entries} />;
       case 'researchers':
         return <ResearchersView t={t} researchers={researchers} />;
+      case 'assistant':
+        return (
+          <AssistantView
+            locale={activeLocale}
+            t={t}
+            entries={entries}
+            onNavigate={navigate}
+          />
+        );
       case 'contribute':
         return (
           <ContributeView

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookMarked,
   BookOpen,
   Check,
   Database,
@@ -7,11 +8,13 @@ import {
   LayoutDashboard,
   Plus,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Trash2,
   Users,
   X,
 } from 'lucide-react';
+import { GovernancePanel } from './GovernancePanel';
 import { DictionaryEntry, Locale, PartOfSpeech, SubmissionRecord } from '../../types/dictionary';
 import { DatasetRelease, Dialect, ResearcherProfile } from '../../types/dialect';
 import {
@@ -125,6 +128,8 @@ export function DashboardView({
     { id: 'overview', label: t.dashboard.overview, icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'entries', label: t.dashboard.entries, icon: <BookOpen className="w-4 h-4" /> },
     { id: 'submissions', label: t.dashboard.submissions, icon: <Plus className="w-4 h-4" /> },
+    { id: 'governance', label: t.dashboard.governance, icon: <ShieldAlert className="w-4 h-4" /> },
+    { id: 'sources', label: t.dashboard.sources, icon: <BookMarked className="w-4 h-4" /> },
     { id: 'contributors', label: t.dashboard.contributors, icon: <Users className="w-4 h-4" /> },
     { id: 'datasets', label: t.dashboard.datasets, icon: <Database className="w-4 h-4" /> },
     { id: 'dialects', label: t.dashboard.dialects, icon: <Globe2 className="w-4 h-4" /> },
@@ -660,6 +665,16 @@ export function DashboardView({
               </div>
             )}
           </div>
+        )}
+
+        {/* TAB: LEARNING GOVERNANCE & REFERENCE SOURCES */}
+        {(activeTab === 'governance' || activeTab === 'sources') && (
+          <GovernancePanel
+            mode={activeTab}
+            t={t}
+            entries={entries}
+            submissions={submissions}
+          />
         )}
 
         {/* TAB: CONTRIBUTORS */}

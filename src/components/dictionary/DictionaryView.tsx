@@ -230,15 +230,25 @@ export function DictionaryView({
               </div>
 
               <div className="pt-3 border-t border-[#E2DDD2] dark:border-[#332E28] flex items-center justify-between gap-4">
-                <button
-                  type="button"
-                  onClick={() => speakHeadword(entry.headword)}
-                  aria-label={`Pronounce ${entry.headword}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#57534E] dark:text-[#C7C1B8] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>{t.dictionary.listenPronunciation}</span>
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => speakHeadword(entry.headword, false)}
+                    aria-label={`Pronounce ${entry.headword}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#57534E] dark:text-[#C7C1B8] hover:text-[#1C1917] dark:hover:text-[#F5F2EB]"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span>{t.dictionary.listenPronunciation}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => speakHeadword(entry.headword, true)}
+                    aria-label={`Slow pronounce ${entry.headword}`}
+                    className="text-[11px] font-mono px-2 py-0.5 rounded border border-[#E2DDD2] dark:border-[#332E28] text-[#57534E] dark:text-[#C7C1B8] hover:bg-[#EFEAE0] dark:hover:bg-[#26221E]"
+                  >
+                    0.65x
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={() => onNavigate(`/${locale}/dictionary/${entry.slug}`)}

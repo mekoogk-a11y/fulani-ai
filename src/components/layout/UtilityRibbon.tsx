@@ -23,7 +23,18 @@ export function UtilityRibbon({
   return (
     <div className="border-b border-[#E2DDD2] dark:border-[#332E28] bg-[#EFEAE0]/60 dark:bg-[#1A1714]">
       <div className="max-w-[1200px] mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-4 text-xs text-[#57534E] dark:text-[#C7C1B8]">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-wrap">
+          <a
+            href={`/${locale}/assistant`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(`/${locale}/assistant`);
+            }}
+            className="font-medium text-[#9A3412] dark:text-[#D97706] hover:underline whitespace-nowrap"
+          >
+            {t.nav.assistant}
+          </a>
+          <span aria-hidden="true">·</span>
           <a
             href={`/${locale}/researchers`}
             onClick={(e) => {

@@ -39,6 +39,7 @@ export function SiteFooter({ locale, t, onNavigate }: SiteFooterProps) {
             Archive
           </p>
           <div className="flex flex-col gap-2">
+            {link(`/${locale}/assistant`, t.nav.assistant)}
             {link(`/${locale}/dictionary`, t.nav.dictionary)}
             {link(`/${locale}/dialects`, t.nav.dialects)}
             {link(`/${locale}/datasets`, t.nav.datasets)}

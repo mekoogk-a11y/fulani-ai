@@ -172,6 +172,287 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["recordType", "title", "categoryOrPhase", "statusLabel", "summary", "published", "createdAt", "updatedAt"]
+    },
+    "VoiceSession": {
+      "title": "VoiceSession",
+      "description": "Private multilingual voice assistant session owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "language": { "type": "string", "enum": ["ff", "ar", "en", "fr", "auto"] },
+        "targetLanguage": { "type": "string", "enum": ["ff", "ar", "en", "fr", "same"] },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "language", "targetLanguage", "dialectId", "status", "messageCount", "createdAt", "updatedAt"]
+    },
+    "VoiceMessage": {
+      "title": "VoiceMessage",
+      "description": "Message turn inside a private voice session with verification metadata.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "language": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "targetLanguage": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "transcript": { "type": "string", "maxLength": 2000 },
+        "audioStorageRef": { "type": "string", "maxLength": 256 },
+        "confidenceScore": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["verified", "partial", "uncertain", "unverified"] },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchedEntryIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "role", "language", "targetLanguage", "text", "verificationStatus", "dialectId", "createdAt"]
+    },
+    "SpeechTranscription": {
+      "title": "SpeechTranscription",
+      "description": "Speech-to-text transcription audit record with confidence and verification status.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "language": { "type": "string", "enum": ["ff", "ar", "en", "fr", "auto"] },
+        "transcript": { "type": "string", "maxLength": 2000 },
+        "audioStorageRef": { "type": "string", "maxLength": 256 },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "confidenceScore": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["verified", "needs_review", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "language", "transcript", "provider", "confidenceScore", "verificationStatus", "createdAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "High-level summary index for a user's AI conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "primaryLanguage": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "turnCount": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["verified", "partial", "uncertain"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "title", "primaryLanguage", "dialectId", "turnCount", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "AiFeedback": {
+      "title": "AiFeedback",
+      "description": "Linguistic accuracy feedback and suggested Fulfulde corrections from users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "rating": { "type": "string", "enum": ["accurate", "needs_correction", "uncertain"] },
+        "suggestedCorrection": { "type": "string", "maxLength": 600 },
+        "comment": { "type": "string", "maxLength": 800 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "reviewed", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "messageId", "language", "rating", "verificationStatus", "createdAt"]
+    },
+    "DialectAnnotation": {
+      "title": "DialectAnnotation",
+      "description": "Community or linguist note clarifying regional dialect usage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "term": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "note": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "language": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "disputed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dialectId", "term", "note", "language", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "TrainedLexeme": {
+      "title": "TrainedLexeme",
+      "description": "User-trained Fulfulde lexical entry with phonetic guide and comprehension weighting.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "headword": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ajami": { "type": "string", "maxLength": 120 },
+        "ipa": { "type": "string", "maxLength": 120 },
+        "pronunciationGuide": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "partOfSpeech": { "type": "string", "enum": ["noun", "verb", "adjective", "adverb", "pronoun", "proverb", "phrase"] },
+        "nounClass": { "type": "string", "maxLength": 32 },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dialectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "translations": { "type": "object" },
+        "exampleSentence": { "type": "string", "maxLength": 300 },
+        "usageContext": { "type": "string", "maxLength": 500 },
+        "trainingWeight": { "type": "number" },
+        "usageCount": { "type": "number" },
+        "masteryLevel": { "type": "string", "enum": ["new", "practiced", "verified"] },
+        "visibility": { "type": "string", "enum": ["private", "shared"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "headword", "pronunciationGuide", "partOfSpeech", "dialectId", "dialectName", "translations", "trainingWeight", "usageCount", "masteryLevel", "visibility", "createdAt", "updatedAt"]
+    },
+    "LearningSubmission": {
+      "title": "LearningSubmission",
+      "description": "Intentional Fulfulde word, phrase, sentence, or grammar lesson/correction awaiting editorial review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "contributorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "entryType": { "type": "string", "enum": ["word", "phrase", "sentence", "grammar"] },
+        "headword": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "normalizedHeadword": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "sourceLanguage": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "pronunciationGuide": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "ipa": { "type": "string", "maxLength": 160 },
+        "ajami": { "type": "string", "maxLength": 200 },
+        "partOfSpeech": { "type": "string", "enum": ["noun", "verb", "adjective", "adverb", "pronoun", "proverb", "phrase", "sentence", "grammar"] },
+        "translations": { "type": "object" },
+        "exampleSentence": { "type": "string", "maxLength": 400 },
+        "usageContext": { "type": "string", "maxLength": 600 },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dialectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 120 },
+        "sourceName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "status": { "type": "string", "enum": ["proposed", "under_review", "approved", "disputed", "corrected", "dialect_specific"] },
+        "confidenceScore": { "type": "number" },
+        "correctionOfId": { "type": "string", "maxLength": 128 },
+        "reviewerNotes": { "type": "string", "maxLength": 500 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contributorName", "entryType", "headword", "normalizedHeadword", "sourceLanguage", "pronunciationGuide", "partOfSpeech", "translations", "dialectId", "dialectName", "sourceName", "status", "confidenceScore", "createdAt", "updatedAt"]
+    },
+    "LearningReview": {
+      "title": "LearningReview",
+      "description": "Editorial review decision for a learning submission.",
+      "type": "object",
+      "properties": {
+        "submissionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "contributorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reviewerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "decision": { "type": "string", "enum": ["proposed", "under_review", "approved", "disputed", "corrected", "dialect_specific"] },
+        "reviewerNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["submissionId", "contributorUid", "reviewerUid", "decision", "createdAt"]
+    },
+    "PronunciationRecord": {
+      "title": "PronunciationRecord",
+      "description": "User or native speaker audio pronunciation recording linked to a dictionary headword or phrase.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "speakerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "headword": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "audioBase64": { "type": "string", "maxLength": 180000 },
+        "audioStorageRef": { "type": "string", "maxLength": 512 },
+        "durationMs": { "type": "number" },
+        "status": { "type": "string", "enum": ["proposed", "under_review", "approved", "disputed", "corrected", "dialect_specific"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "speakerName", "targetId", "headword", "dialectId", "mimeType", "durationMs", "status", "createdAt"]
+    },
+    "LanguageSource": {
+      "title": "LanguageSource",
+      "description": "Academic, manuscript, elder, or community source attribution record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "author": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sourceType": { "type": "string", "enum": ["academic_lexicon", "field_recording", "community_elder", "manuscript", "user_contribution"] },
+        "dialectId": { "type": "string", "maxLength": 64 },
+        "reliabilityTier": { "type": "string", "enum": ["scholarly", "editorial", "community", "unverified"] },
+        "referenceUrl": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "sourceType", "reliabilityTier", "createdAt"]
+    },
+    "UserMemory": {
+      "title": "UserMemory",
+      "description": "Private user study preferences and unverified personal notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memoryKey": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "memoryValue": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "dialectId": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "memoryKey", "memoryValue", "updatedAt"]
+    },
+    "VocabularyRelation": {
+      "title": "VocabularyRelation",
+      "description": "Semantic relation connecting Fulfulde headwords (synonym, dialect_variant, derived_from).",
+      "type": "object",
+      "properties": {
+        "sourceHeadword": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetHeadword": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "relationType": { "type": "string", "enum": ["synonym", "antonym", "dialect_variant", "derived_from", "collocation"] },
+        "dialectId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["proposed", "approved"] },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sourceHeadword", "targetHeadword", "relationType", "status", "createdByUid", "createdAt"]
+    },
+    "TranslationHistory": {
+      "title": "TranslationHistory",
+      "description": "Private 6-direction translation record owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sourceLanguage": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "targetLanguage": { "type": "string", "enum": ["ff", "ar", "en", "fr"] },
+        "dialectId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sourceText": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "translatedText": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "partial", "uncertain"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sourceLanguage", "targetLanguage", "dialectId", "sourceText", "translatedText", "verificationStatus", "createdAt"]
+    },
+    "KnowledgeAuditLog": {
+      "title": "KnowledgeAuditLog",
+      "description": "Immutable audit log tracking edits, corrections, approvals, and disputes.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "enum": ["create", "edit", "correct", "approve", "dispute", "dialect_tag", "import"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "entityType", "entityId", "action", "summary", "createdAt"]
+    },
+    "SearchAnalytic": {
+      "title": "SearchAnalytic",
+      "description": "Aggregated non-PII search frequency counter for dashboard analytics.",
+      "type": "object",
+      "properties": {
+        "queryText": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "searchCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["queryText", "searchCount", "updatedAt"]
     }
   },
   "firestore": {
@@ -214,6 +495,70 @@
     "/transparency_records/{recordId}": {
       "schema": { "$ref": "#/entities/TransparencyRecord" },
       "description": "Verified fund allocations, execution milestones, and periodic reports."
+    },
+    "/voice_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/VoiceSession" },
+      "description": "Private AI voice assistant sessions isolated per owner."
+    },
+    "/voice_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/VoiceMessage" },
+      "description": "Private voice and text conversation turns linked to an owner's session."
+    },
+    "/speech_transcriptions/{transcriptionId}": {
+      "schema": { "$ref": "#/entities/SpeechTranscription" },
+      "description": "Private speech-to-text transcripts with confidence and verification status."
+    },
+    "/ai_conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AiConversation" },
+      "description": "Private conversation history metadata per user."
+    },
+    "/ai_feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/AiFeedback" },
+      "description": "User linguistic feedback and suggested Fulfulde corrections."
+    },
+    "/dialect_annotations/{annotationId}": {
+      "schema": { "$ref": "#/entities/DialectAnnotation" },
+      "description": "Dialect usage annotations moderated via verificationStatus."
+    },
+    "/trained_lexemes/{lexemeId}": {
+      "schema": { "$ref": "#/entities/TrainedLexeme" },
+      "description": "Trainable Fulfulde vocabulary entries owned by users or promoted by admins."
+    },
+    "/learning_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/LearningSubmission" },
+      "description": "Intentional Fulfulde learning submissions and corrections with editorial status lifecycle."
+    },
+    "/learning_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/LearningReview" },
+      "description": "Editorial moderation decisions for learning submissions."
+    },
+    "/pronunciation_records/{recordId}": {
+      "schema": { "$ref": "#/entities/PronunciationRecord" },
+      "description": "Community and native-speaker pronunciation recordings linked to Fulfulde words."
+    },
+    "/language_sources/{sourceId}": {
+      "schema": { "$ref": "#/entities/LanguageSource" },
+      "description": "Reference sources and citations for Fulfulde linguistic knowledge."
+    },
+    "/user_memory/{memoryId}": {
+      "schema": { "$ref": "#/entities/UserMemory" },
+      "description": "Private user language study preferences and memory items."
+    },
+    "/vocabulary_relations/{relationId}": {
+      "schema": { "$ref": "#/entities/VocabularyRelation" },
+      "description": "Semantic and dialectal relations connecting Fulfulde headwords."
+    },
+    "/translation_history/{translationId}": {
+      "schema": { "$ref": "#/entities/TranslationHistory" },
+      "description": "Private translation archive per user across all six language directions."
+    },
+    "/knowledge_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/KnowledgeAuditLog" },
+      "description": "Immutable append-only audit trail of edits, corrections, and approvals."
+    },
+    "/search_analytics/{termSlug}": {
+      "schema": { "$ref": "#/entities/SearchAnalytic" },
+      "description": "Aggregated non-PII top searched words counters."
     }
   }
 }

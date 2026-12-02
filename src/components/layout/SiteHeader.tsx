@@ -11,6 +11,7 @@ export type AppRoute =
   | { page: 'dialects' }
   | { page: 'datasets' }
   | { page: 'researchers' }
+  | { page: 'assistant' }
   | { page: 'contribute' }
   | { page: 'about' }
   | { page: 'contact' }
@@ -21,6 +22,8 @@ export type DashboardTab =
   | 'overview'
   | 'entries'
   | 'submissions'
+  | 'governance'
+  | 'sources'
   | 'contributors'
   | 'datasets'
   | 'dialects'

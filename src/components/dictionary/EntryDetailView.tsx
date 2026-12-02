@@ -3,6 +3,7 @@ import { ArrowLeft, Volume2 } from 'lucide-react';
 import { DictionaryEntry, Locale } from '../../types/dictionary';
 import { TranslationBundle } from '../../i18n';
 import { speakHeadword } from './HomeView';
+import { PronunciationRecorderWidget } from '../assistant/PronunciationRecorderWidget';
 
 interface EntryDetailViewProps {
   locale: Locale;
@@ -58,18 +59,33 @@ export function EntryDetailView({
             <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-[#1C1917] dark:text-[#F5F2EB]">
               {entry.headword}
             </h1>
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="font-mono text-base text-[#57534E] dark:text-[#C7C1B8]">
-                {entry.ipa}
-              </span>
-              <button
-                type="button"
-                onClick={() => speakHeadword(entry.headword)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[#E2DDD2] dark:border-[#332E28] hover:bg-[#EFEAE0] dark:hover:bg-[#26221E]"
-              >
-                <Volume2 className="w-3.5 h-3.5" />
-                <span>{t.dictionary.listenPronunciation}</span>
-              </button>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono text-base text-[#57534E] dark:text-[#C7C1B8]">
+                  {entry.ipa}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => speakHeadword(entry.headword, false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[#E2DDD2] dark:border-[#332E28] hover:bg-[#EFEAE0] dark:hover:bg-[#26221E]"
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span>{t.dictionary.listenPronunciation}</span>
+                </button>
+              </div>
+              <PronunciationRecorderWidget
+                targetId={entry.id}
+                headword={entry.headword}
+                dialectId={entry.dialectId}
+                language="ff"
+                labels={{
+                  listen: t.assistant.voiceStudio.playVoice,
+                  slowListen: t.assistant.voiceStudio.slowListen,
+                  record: t.assistant.voiceStudio.recordPronunciation,
+                  stopSave: t.assistant.voiceStudio.stopPronunciationRec,
+                  saved: t.assistant.voiceStudio.pronunciationSaved,
+                }}
+              />
             </div>
           </div>
 

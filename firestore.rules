@@ -251,6 +251,316 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidVoiceSession(data) {
+      return data.keys().hasAll([
+          'userId', 'language', 'targetLanguage', 'dialectId',
+          'status', 'messageCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'language', 'targetLanguage', 'dialectId',
+          'status', 'messageCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.language in ['ff', 'ar', 'en', 'fr', 'auto'] &&
+        data.targetLanguage in ['ff', 'ar', 'en', 'fr', 'same'] &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.status in ['active', 'archived'] &&
+        data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 5000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVoiceMessage(data) {
+      return data.keys().hasAll([
+          'sessionId', 'userId', 'role', 'language', 'targetLanguage',
+          'text', 'verificationStatus', 'dialectId', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sessionId', 'userId', 'role', 'language', 'targetLanguage',
+          'text', 'transcript', 'audioStorageRef', 'confidenceScore',
+          'verificationStatus', 'dialectId', 'matchedEntryIds', 'createdAt'
+        ]) &&
+        isValidId(data.sessionId) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.role in ['user', 'assistant'] &&
+        data.language in ['ff', 'ar', 'en', 'fr'] &&
+        data.targetLanguage in ['ff', 'ar', 'en', 'fr'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 3000 &&
+        (!('transcript' in data) || (data.transcript is string && data.transcript.size() <= 2000)) &&
+        (!('audioStorageRef' in data) || (data.audioStorageRef is string && data.audioStorageRef.size() <= 256)) &&
+        (!('confidenceScore' in data) || ((data.confidenceScore is int || data.confidenceScore is float) && data.confidenceScore >= 0 && data.confidenceScore <= 1)) &&
+        data.verificationStatus in ['verified', 'partial', 'uncertain', 'unverified'] &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        (!('matchedEntryIds' in data) || isValidTagsList(data.matchedEntryIds, 12)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSpeechTranscription(data) {
+      return data.keys().hasAll([
+          'sessionId', 'userId', 'language', 'transcript',
+          'provider', 'confidenceScore', 'verificationStatus', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sessionId', 'userId', 'language', 'transcript',
+          'audioStorageRef', 'provider', 'confidenceScore',
+          'verificationStatus', 'createdAt'
+        ]) &&
+        isValidId(data.sessionId) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.language in ['ff', 'ar', 'en', 'fr', 'auto'] &&
+        data.transcript is string && data.transcript.size() <= 2000 &&
+        (!('audioStorageRef' in data) || (data.audioStorageRef is string && data.audioStorageRef.size() <= 256)) &&
+        data.provider is string && data.provider.size() >= 1 && data.provider.size() <= 80 &&
+        (data.confidenceScore is int || data.confidenceScore is float) &&
+        data.confidenceScore >= 0 && data.confidenceScore <= 1 &&
+        data.verificationStatus in ['verified', 'needs_review', 'rejected'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAiConversation(data) {
+      return data.keys().hasAll([
+          'userId', 'sessionId', 'title', 'primaryLanguage',
+          'dialectId', 'turnCount', 'verificationStatus', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'sessionId', 'title', 'primaryLanguage',
+          'dialectId', 'turnCount', 'verificationStatus', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        isValidId(data.sessionId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.primaryLanguage in ['ff', 'ar', 'en', 'fr'] &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.turnCount is int && data.turnCount >= 0 && data.turnCount <= 5000 &&
+        data.verificationStatus in ['verified', 'partial', 'uncertain'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAiFeedback(data) {
+      return data.keys().hasAll([
+          'userId', 'sessionId', 'messageId', 'language',
+          'rating', 'verificationStatus', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'sessionId', 'messageId', 'language',
+          'rating', 'suggestedCorrection', 'comment', 'verificationStatus', 'createdAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        isValidId(data.sessionId) &&
+        isValidId(data.messageId) &&
+        data.language in ['ff', 'ar', 'en', 'fr'] &&
+        data.rating in ['accurate', 'needs_correction', 'uncertain'] &&
+        (!('suggestedCorrection' in data) || (data.suggestedCorrection is string && data.suggestedCorrection.size() <= 600)) &&
+        (!('comment' in data) || (data.comment is string && data.comment.size() <= 800)) &&
+        data.verificationStatus in ['pending', 'reviewed', 'accepted'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidDialectAnnotation(data) {
+      return data.keys().hasAll([
+          'userId', 'dialectId', 'term', 'note',
+          'language', 'verificationStatus', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'dialectId', 'term', 'note',
+          'language', 'verificationStatus', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.term is string && data.term.size() >= 1 && data.term.size() <= 120 &&
+        data.note is string && data.note.size() >= 3 && data.note.size() <= 800 &&
+        data.language in ['ff', 'ar', 'en', 'fr'] &&
+        data.verificationStatus in ['pending', 'verified', 'disputed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTrainedLexeme(data) {
+      return data.keys().hasAll([
+          'userId', 'headword', 'pronunciationGuide', 'partOfSpeech',
+          'dialectId', 'dialectName', 'translations', 'trainingWeight',
+          'usageCount', 'masteryLevel', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'headword', 'ajami', 'ipa', 'pronunciationGuide',
+          'partOfSpeech', 'nounClass', 'dialectId', 'dialectName',
+          'translations', 'exampleSentence', 'usageContext', 'trainingWeight',
+          'usageCount', 'masteryLevel', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.headword is string && data.headword.size() >= 1 && data.headword.size() <= 120 &&
+        (!('ajami' in data) || (data.ajami is string && data.ajami.size() <= 120)) &&
+        (!('ipa' in data) || (data.ipa is string && data.ipa.size() <= 120)) &&
+        data.pronunciationGuide is string && data.pronunciationGuide.size() >= 1 && data.pronunciationGuide.size() <= 200 &&
+        data.partOfSpeech in ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'proverb', 'phrase'] &&
+        (!('nounClass' in data) || (data.nounClass is string && data.nounClass.size() <= 32)) &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.dialectName is string && data.dialectName.size() >= 1 && data.dialectName.size() <= 80 &&
+        isValidLocaleMap(data.translations, 300) &&
+        (!('exampleSentence' in data) || (data.exampleSentence is string && data.exampleSentence.size() <= 300)) &&
+        (!('usageContext' in data) || (data.usageContext is string && data.usageContext.size() <= 500)) &&
+        (data.trainingWeight is int || data.trainingWeight is float) &&
+        data.trainingWeight >= 0.5 && data.trainingWeight <= 5.0 &&
+        data.usageCount is int && data.usageCount >= 0 && data.usageCount <= 100000 &&
+        data.masteryLevel in ['new', 'practiced', 'verified'] &&
+        data.visibility in ['private', 'shared'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLearningSubmission(data) {
+      return data.keys().hasAll([
+          'userId', 'contributorName', 'entryType', 'headword', 'normalizedHeadword',
+          'sourceLanguage', 'pronunciationGuide', 'partOfSpeech', 'translations',
+          'dialectId', 'dialectName', 'sourceName', 'status', 'confidenceScore',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'contributorName', 'entryType', 'headword', 'normalizedHeadword',
+          'sourceLanguage', 'pronunciationGuide', 'ipa', 'ajami', 'partOfSpeech',
+          'translations', 'exampleSentence', 'usageContext', 'dialectId', 'dialectName',
+          'region', 'sourceName', 'status', 'confidenceScore', 'correctionOfId',
+          'reviewerNotes', 'reviewedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.contributorName is string && data.contributorName.size() >= 1 && data.contributorName.size() <= 100 &&
+        data.entryType in ['word', 'phrase', 'sentence', 'grammar'] &&
+        data.headword is string && data.headword.size() >= 1 && data.headword.size() <= 240 &&
+        data.normalizedHeadword is string && data.normalizedHeadword.size() >= 1 && data.normalizedHeadword.size() <= 240 &&
+        data.sourceLanguage in ['ff', 'ar', 'en', 'fr'] &&
+        data.pronunciationGuide is string && data.pronunciationGuide.size() >= 1 && data.pronunciationGuide.size() <= 240 &&
+        (!('ipa' in data) || (data.ipa is string && data.ipa.size() <= 160)) &&
+        (!('ajami' in data) || (data.ajami is string && data.ajami.size() <= 200)) &&
+        data.partOfSpeech in ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'proverb', 'phrase', 'sentence', 'grammar'] &&
+        isValidLocaleMap(data.translations, 300) &&
+        (!('exampleSentence' in data) || (data.exampleSentence is string && data.exampleSentence.size() <= 400)) &&
+        (!('usageContext' in data) || (data.usageContext is string && data.usageContext.size() <= 600)) &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.dialectName is string && data.dialectName.size() >= 1 && data.dialectName.size() <= 80 &&
+        (!('region' in data) || (data.region is string && data.region.size() <= 120)) &&
+        data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 140 &&
+        data.status in ['proposed', 'under_review', 'approved', 'disputed', 'corrected', 'dialect_specific'] &&
+        (data.confidenceScore is int || data.confidenceScore is float) &&
+        data.confidenceScore >= 0 && data.confidenceScore <= 1 &&
+        (!('correctionOfId' in data) || (data.correctionOfId is string && data.correctionOfId.size() <= 128)) &&
+        (!('reviewerNotes' in data) || (data.reviewerNotes is string && data.reviewerNotes.size() <= 500)) &&
+        (!('reviewedByUid' in data) || (data.reviewedByUid is string && data.reviewedByUid.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLearningReview(data) {
+      return data.keys().hasAll([
+          'submissionId', 'contributorUid', 'reviewerUid', 'decision', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'submissionId', 'contributorUid', 'reviewerUid', 'decision', 'reviewerNotes', 'createdAt'
+        ]) &&
+        isValidId(data.submissionId) &&
+        data.contributorUid is string && data.contributorUid.size() >= 1 && data.contributorUid.size() <= 128 &&
+        data.reviewerUid is string && data.reviewerUid.size() >= 1 && data.reviewerUid.size() <= 128 &&
+        data.decision in ['proposed', 'under_review', 'approved', 'disputed', 'corrected', 'dialect_specific'] &&
+        (!('reviewerNotes' in data) || (data.reviewerNotes is string && data.reviewerNotes.size() <= 500)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPronunciationRecord(data) {
+      return data.keys().hasAll([
+          'userId', 'speakerName', 'targetId', 'headword', 'dialectId',
+          'mimeType', 'durationMs', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'speakerName', 'targetId', 'headword', 'dialectId',
+          'mimeType', 'audioBase64', 'audioStorageRef', 'durationMs', 'status', 'createdAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.speakerName is string && data.speakerName.size() >= 1 && data.speakerName.size() <= 100 &&
+        isValidId(data.targetId) &&
+        data.headword is string && data.headword.size() >= 1 && data.headword.size() <= 160 &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 64 &&
+        (!('audioBase64' in data) || (data.audioBase64 is string && data.audioBase64.size() <= 180000)) &&
+        (!('audioStorageRef' in data) || (data.audioStorageRef is string && data.audioStorageRef.size() <= 512)) &&
+        data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 60000 &&
+        data.status in ['proposed', 'under_review', 'approved', 'disputed', 'corrected', 'dialect_specific'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidLanguageSource(data) {
+      return data.keys().hasAll(['title', 'author', 'sourceType', 'reliabilityTier', 'createdAt']) &&
+        data.keys().hasOnly(['title', 'author', 'sourceType', 'dialectId', 'reliabilityTier', 'referenceUrl', 'notes', 'createdAt']) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        data.author is string && data.author.size() >= 2 && data.author.size() <= 120 &&
+        data.sourceType in ['academic_lexicon', 'field_recording', 'community_elder', 'manuscript', 'user_contribution'] &&
+        (!('dialectId' in data) || (data.dialectId is string && data.dialectId.size() <= 64)) &&
+        data.reliabilityTier in ['scholarly', 'editorial', 'community', 'unverified'] &&
+        (!('referenceUrl' in data) || (data.referenceUrl is string && data.referenceUrl.size() <= 300)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserMemory(data) {
+      return data.keys().hasAll(['userId', 'memoryKey', 'memoryValue', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'memoryKey', 'memoryValue', 'dialectId', 'updatedAt']) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.memoryKey is string && data.memoryKey.size() >= 1 && data.memoryKey.size() <= 100 &&
+        data.memoryValue is string && data.memoryValue.size() >= 1 && data.memoryValue.size() <= 800 &&
+        (!('dialectId' in data) || (data.dialectId is string && data.dialectId.size() <= 64)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVocabularyRelation(data) {
+      return data.keys().hasAll(['sourceHeadword', 'targetHeadword', 'relationType', 'status', 'createdByUid', 'createdAt']) &&
+        data.keys().hasOnly(['sourceHeadword', 'targetHeadword', 'relationType', 'dialectId', 'status', 'createdByUid', 'createdAt']) &&
+        data.sourceHeadword is string && data.sourceHeadword.size() >= 1 && data.sourceHeadword.size() <= 120 &&
+        data.targetHeadword is string && data.targetHeadword.size() >= 1 && data.targetHeadword.size() <= 120 &&
+        data.relationType in ['synonym', 'antonym', 'dialect_variant', 'derived_from', 'collocation'] &&
+        (!('dialectId' in data) || (data.dialectId is string && data.dialectId.size() <= 64)) &&
+        data.status in ['proposed', 'approved'] &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTranslationHistory(data) {
+      return data.keys().hasAll([
+          'userId', 'sourceLanguage', 'targetLanguage', 'dialectId',
+          'sourceText', 'translatedText', 'verificationStatus', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'sourceLanguage', 'targetLanguage', 'dialectId',
+          'sourceText', 'translatedText', 'verificationStatus', 'createdAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.sourceLanguage in ['ff', 'ar', 'en', 'fr'] &&
+        data.targetLanguage in ['ff', 'ar', 'en', 'fr'] &&
+        isValidId(data.dialectId) && data.dialectId.size() <= 64 &&
+        data.sourceText is string && data.sourceText.size() >= 1 && data.sourceText.size() <= 2000 &&
+        data.translatedText is string && data.translatedText.size() >= 1 && data.translatedText.size() <= 2500 &&
+        data.verificationStatus in ['verified', 'partial', 'uncertain'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidKnowledgeAuditLog(data) {
+      return data.keys().hasAll(['actorUid', 'actorName', 'entityType', 'entityId', 'action', 'summary', 'createdAt']) &&
+        data.keys().hasOnly(['actorUid', 'actorName', 'entityType', 'entityId', 'action', 'summary', 'createdAt']) &&
+        data.actorUid is string && data.actorUid.size() >= 1 && data.actorUid.size() <= 128 &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 120 &&
+        data.entityType is string && data.entityType.size() >= 2 && data.entityType.size() <= 60 &&
+        data.entityId is string && data.entityId.size() >= 1 && data.entityId.size() <= 128 &&
+        data.action in ['create', 'edit', 'correct', 'approve', 'dispute', 'dialect_tag', 'import'] &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 600 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSearchAnalytic(data) {
+      return data.keys().hasAll(['queryText', 'searchCount', 'updatedAt']) &&
+        data.keys().hasOnly(['queryText', 'searchCount', 'updatedAt']) &&
+        data.queryText is string && data.queryText.size() >= 1 && data.queryText.size() <= 120 &&
+        data.searchCount is int && data.searchCount >= 1 && data.searchCount <= 10000000 &&
+        data.updatedAt is timestamp;
+    }
+
     // 4. Collection rules
     match /dictionary_entries/{entryId} {
       allow get: if isValidId(entryId) && (existing().status == 'published' || isAdmin());
@@ -406,6 +716,316 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time;
       allow delete: if isAdmin() && isValidId(recordId);
+    }
+
+    match /voice_sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(sessionId) &&
+        isValidVoiceSession(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(sessionId) &&
+        isValidVoiceSession(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || (
+          existing().userId == request.auth.uid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['language', 'targetLanguage', 'dialectId', 'status', 'messageCount', 'updatedAt'])
+        ));
+      allow delete: if isSignedIn() && isValidId(sessionId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /voice_messages/{messageId} {
+      allow get: if isValidId(messageId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(messageId) &&
+        isValidVoiceMessage(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/voice_sessions/$(incoming().sessionId)) &&
+        get(/databases/$(database)/documents/voice_sessions/$(incoming().sessionId)).data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && isValidId(messageId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /speech_transcriptions/{transcriptionId} {
+      allow get: if isValidId(transcriptionId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(transcriptionId) &&
+        isValidSpeechTranscription(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(transcriptionId) &&
+        isValidSpeechTranscription(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (
+          existing().userId == request.auth.uid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['transcript', 'verificationStatus'])
+        ));
+      allow delete: if isSignedIn() && isValidId(transcriptionId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /ai_conversations/{conversationId} {
+      allow get: if isValidId(conversationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(conversationId) &&
+        isValidAiConversation(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(conversationId) &&
+        isValidAiConversation(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().sessionId == existing().sessionId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || (
+          existing().userId == request.auth.uid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'turnCount', 'verificationStatus', 'updatedAt'])
+        ));
+      allow delete: if isSignedIn() && isValidId(conversationId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /ai_feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(feedbackId) &&
+        isValidAiFeedback(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().verificationStatus == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(feedbackId) &&
+        isValidAiFeedback(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['verificationStatus']);
+      allow delete: if isAdmin() && isValidId(feedbackId);
+    }
+
+    match /dialect_annotations/{annotationId} {
+      allow get: if isValidId(annotationId) && (
+        existing().verificationStatus == 'verified' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().verificationStatus == 'verified' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(annotationId) &&
+        isValidDialectAnnotation(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().verificationStatus == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(annotationId) &&
+        isValidDialectAnnotation(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['verificationStatus', 'note', 'updatedAt'])) ||
+          (
+            existing().userId == request.auth.uid &&
+            existing().verificationStatus == 'pending' &&
+            incoming().verificationStatus == 'pending' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['term', 'note', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(annotationId);
+    }
+
+    match /trained_lexemes/{lexemeId} {
+      allow get: if isValidId(lexemeId) && (
+        existing().visibility == 'shared' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().visibility == 'shared' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(lexemeId) &&
+        isValidTrainedLexeme(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        (isAdmin() || (incoming().visibility == 'private' && incoming().masteryLevel == 'new')) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(lexemeId) &&
+        isValidTrainedLexeme(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().userId == request.auth.uid &&
+            incoming().visibility == existing().visibility &&
+            incoming().masteryLevel in ['new', 'practiced'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'headword', 'ajami', 'ipa', 'pronunciationGuide', 'partOfSpeech',
+              'nounClass', 'dialectId', 'dialectName', 'translations',
+              'exampleSentence', 'usageContext', 'trainingWeight', 'usageCount',
+              'masteryLevel', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isSignedIn() && isValidId(lexemeId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /learning_submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && (
+        existing().status in ['approved', 'corrected', 'dialect_specific'] ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().status in ['approved', 'corrected', 'dialect_specific'] ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(submissionId) &&
+        isValidLearningSubmission(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        (isAdmin() || (
+          incoming().status in ['proposed', 'under_review'] &&
+          !('reviewerNotes' in incoming()) &&
+          !('reviewedByUid' in incoming())
+        )) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(submissionId) &&
+        isValidLearningSubmission(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().userId == request.auth.uid &&
+            existing().status in ['proposed', 'under_review'] &&
+            incoming().status in ['proposed', 'under_review'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'headword', 'normalizedHeadword', 'pronunciationGuide', 'ipa', 'ajami',
+              'translations', 'exampleSentence', 'usageContext', 'dialectId',
+              'dialectName', 'region', 'sourceName', 'status', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isSignedIn() && isValidId(submissionId) && (
+        isAdmin() || (existing().userId == request.auth.uid && existing().status in ['proposed', 'under_review'])
+      );
+    }
+
+    match /learning_reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (isAdmin() || (isSignedIn() && existing().contributorUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().contributorUid == request.auth.uid);
+      allow create: if isAdmin() &&
+        isValidId(reviewId) &&
+        isValidLearningReview(incoming()) &&
+        incoming().reviewerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /pronunciation_records/{recordId} {
+      allow get: if isValidId(recordId) && (
+        existing().status == 'approved' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(recordId) &&
+        isValidPronunciationRecord(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        (isAdmin() || incoming().status == 'proposed') &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(recordId) && isValidPronunciationRecord(incoming());
+      allow delete: if isSignedIn() && isValidId(recordId) && (isAdmin() || existing().userId == request.auth.uid);
+    }
+
+    match /language_sources/{sourceId} {
+      allow get: if isValidId(sourceId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(sourceId);
+    }
+
+    match /user_memory/{memoryId} {
+      allow get: if isValidId(memoryId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(memoryId) &&
+        isValidUserMemory(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(memoryId) &&
+        isValidUserMemory(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().updatedAt == request.time &&
+        (existing().userId == request.auth.uid || isAdmin());
+      allow delete: if isSignedIn() && isValidId(memoryId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /vocabulary_relations/{relationId} {
+      allow get: if isValidId(relationId) && (existing().status == 'approved' || isAdmin());
+      allow list: if existing().status == 'approved' || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(relationId) &&
+        isValidVocabularyRelation(incoming()) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if isAdmin() && isValidId(relationId);
+    }
+
+    match /translation_history/{translationId} {
+      allow get: if isValidId(translationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(translationId) &&
+        isValidTranslationHistory(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow delete: if isSignedIn() && isValidId(translationId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /knowledge_audit_logs/{logId} {
+      allow get: if isValidId(logId) && (isAdmin() || (isSignedIn() && existing().actorUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().actorUid == request.auth.uid);
+      allow create: if isVerifiedUser() &&
+        isValidId(logId) &&
+        isValidKnowledgeAuditLog(incoming()) &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /search_analytics/{termSlug} {
+      allow get, list: if isValidId(termSlug) && (isAdmin() || existing().searchCount >= 1);
+      allow create: if isVerifiedUser() &&
+        isValidId(termSlug) &&
+        isValidSearchAnalytic(incoming()) &&
+        incoming().searchCount == 1 &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(termSlug) &&
+        isValidSearchAnalytic(incoming()) &&
+        incoming().queryText == existing().queryText &&
+        incoming().searchCount == existing().searchCount + 1 &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(termSlug);
     }
 
     match /admins/{uid} {
